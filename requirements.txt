@@ -1,0 +1,12 @@
+requests==2.31.0
+beautifulsoup4==4.12.2
+lxml==4.9.3
+
+# Для бота
+python-telegram-bot==20.7
+openai==1.12.0
+
+# Для Mini App API
+fastapi==0.109.0
+uvicorn[standard]==0.27.0
+pydantic==2.5.3

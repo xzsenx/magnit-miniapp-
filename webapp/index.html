@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Магнит - Умный помощник</title>
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div id="app">
+        <!-- Хедер -->
+        <header class="header">
+            <div class="header-content">
+                <h1>🛒 Магнит</h1>
+                <div class="header-store" id="headerStore" onclick="showStoreModal()">
+                    <span class="store-icon">📍</span>
+                    <span id="currentStore">Выберите магазин</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Табы -->
+        <nav class="tabs">
+            <button class="tab active" data-tab="products" onclick="switchTab('products')">
+                🏪 Товары
+            </button>
+            <button class="tab" data-tab="ai" onclick="switchTab('ai')">
+                🤖 AI Корзина
+            </button>
+            <button class="tab" data-tab="cart" onclick="switchTab('cart')">
+                🛒 Корзина <span class="cart-badge" id="cartBadge">0</span>
+            </button>
+        </nav>
+
+        <!-- Контент: Товары -->
+        <div class="tab-content active" id="products-tab">
+            <!-- Поиск -->
+            <div class="search-box">
+                <input type="text" id="searchInput" placeholder="🔍 Поиск товаров..." oninput="debounceSearch()">
+                <button class="ai-search-btn" onclick="aiSearch()">🤖 AI</button>
+            </div>
+
+            <!-- Категории -->
+            <div class="categories" id="categories">
+                <button class="category-btn active" data-category="" onclick="selectCategory('')">Все</button>
+            </div>
+
+            <!-- Список товаров -->
+            <div class="products-grid" id="productsList">
+                <div class="loading">Загрузка...</div>
+            </div>
+
+            <!-- Пагинация -->
+            <div class="pagination" id="pagination"></div>
+        </div>
+
+        <!-- Контент: AI Корзина -->
+        <div class="tab-content" id="ai-tab">
+            <div class="ai-container">
+                <h2>🤖 AI Помощник</h2>
+                <p class="ai-description">Опиши что тебе нужно, и AI соберёт корзину:</p>
+
+                <div class="ai-examples">
+                    <button class="example-btn" onclick="setAIRequest('Студент, 2000₽ на неделю')">
+                        🎓 Студент, 2000₽
+                    </button>
+                    <button class="example-btn" onclick="setAIRequest('Семья из 3 человек, 5000₽, качество среднее')">
+                        👨‍👩‍👦 Семья, 5000₽
+                    </button>
+                    <button class="example-btn" onclick="setAIRequest('ПП питание на неделю, до 3000₽')">
+                        🥗 ПП питание
+                    </button>
+                </div>
+
+                <textarea id="aiRequest" placeholder="Например: Я студент, у меня 3000 рублей на неделю, собери базовую корзину продуктов..."></textarea>
+
+                <button class="ai-submit-btn" onclick="submitAICart()" id="aiSubmitBtn">
+                    ✨ Собрать корзину
+                </button>
+
+                <div class="ai-result" id="aiResult"></div>
+            </div>
+        </div>
+
+        <!-- Контент: Корзина -->
+        <div class="tab-content" id="cart-tab">
+            <div class="cart-container">
+                <h2>🛒 Твоя корзина</h2>
+
+                <div class="cart-items" id="cartItems">
+                    <div class="empty-cart">Корзина пуста</div>
+                </div>
+
+                <div class="cart-footer" id="cartFooter" style="display: none;">
+                    <div class="cart-total">
+                        <span>Итого:</span>
+                        <span id="cartTotal">0 ₽</span>
+                    </div>
+                    <button class="clear-cart-btn" onclick="clearCart()">🗑 Очистить</button>
+                    <button class="checkout-btn" onclick="checkout()">✅ Оформить заказ</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Модалка выбора магазина -->
+        <div class="modal" id="storeModal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3>📍 Выберите магазин</h3>
+                    <button class="modal-close" onclick="closeStoreModal()">✕</button>
+                </div>
+                <div class="stores-list" id="storesList">
+                    <div class="loading">Загрузка магазинов...</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="/static/app.js"></script>
+</body>
+</html>
